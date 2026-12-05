@@ -1,0 +1,1373 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060b18">
+  <title>Искра — AI-ассистент на GigaChat в Telegram</title>
+  <meta name="description" content="Искра — AI-ассистент на GigaChat в Telegram: вопросы, фото, три модели и память диалога. 10 000 токенов в неделю бесплатно. Max — 250 000 за 25 Stars.">
+  <meta name="keywords" content="Искра, GigaChat, нейросеть в Telegram, AI-ассистент, чат-бот, искусственный интеллект, помощник, разбор фото, конспект">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Искра">
+  <meta property="og:title" content="Искра — AI-ассистент на GigaChat в Telegram">
+  <meta property="og:description" content="Вопросы, фото и до 30 сообщений контекста. 10 000 токенов в неделю бесплатно. Max — 250 000 токенов за 25 Stars на 7 дней.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Искра — AI-ассистент на GigaChat в Telegram">
+  <meta name="twitter:description" content="Вопросы, фото и до 30 сообщений контекста. 10 000 токенов в неделю бесплатно.">
+  <meta name="twitter:image" content="https://bedcarto-wq.github.io/iskra-gigachat-bot/og.png">
+  <link rel="canonical" href="https://bedcarto-wq.github.io/iskra-gigachat-bot/">
+  <meta property="og:url" content="https://bedcarto-wq.github.io/iskra-gigachat-bot/">
+  <meta property="og:image" content="https://bedcarto-wq.github.io/iskra-gigachat-bot/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Искра — AI-ассистент на GigaChat в Telegram">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='64' y2='64'%3E%3Cstop stop-color='%2337e6c5'/%3E%3Cstop offset='1' stop-color='%238b6cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23060b18'/%3E%3Cpath d='M32 10l5.2 15.8L53 31l-15.8 5.2L32 52l-5.2-15.8L11 31l15.8-5.2L32 10Z' fill='url(%23g)'/%3E%3C/svg%3E">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Искра",
+    "url": "https://bedcarto-wq.github.io/iskra-gigachat-bot/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Telegram",
+    "inLanguage": "ru",
+    "description": "AI-ассистент на GigaChat в Telegram: вопросы, изображения, три модели и сжатие контекста.",
+    "offers": [
+      { "@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "RUB" },
+      { "@type": "Offer", "name": "Max на 7 дней", "price": "25", "priceCurrency": "XTR" }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #060b18;
+      --bg-soft: #0a1224;
+      --surface: rgba(255, 255, 255, .045);
+      --surface-strong: rgba(255, 255, 255, .07);
+      --border: rgba(255, 255, 255, .09);
+      --border-strong: rgba(255, 255, 255, .16);
+      --text: #eaf0fc;
+      --muted: #96a4c2;
+      --muted-soft: #74829f;
+      --teal: #37e6c5;
+      --violet: #8b6cff;
+      --pink: #ff79c6;
+      --gradient: linear-gradient(120deg, #37e6c5 0%, #6ea8ff 45%, #8b6cff 100%);
+      --radius: 22px;
+      --radius-sm: 14px;
+      --shadow: 0 30px 80px rgba(0, 0, 0, .45);
+      --max: 1120px;
+      --font: "Inter", "Segoe UI", "SF Pro Display", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 96px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(900px 600px at 85% -10%, rgba(139, 108, 255, .22), transparent 60%),
+        radial-gradient(800px 620px at 8% 8%, rgba(55, 230, 197, .14), transparent 55%),
+        radial-gradient(900px 700px at 50% 105%, rgba(110, 168, 255, .10), transparent 60%),
+        var(--bg);
+      font-family: var(--font);
+      font-size: 17px;
+      line-height: 1.65;
+      letter-spacing: -.011em;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: .35;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, .028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .028) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 0%, transparent 75%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 0%, transparent 75%);
+    }
+
+    ::selection { background: rgba(55, 230, 197, .28); color: #fff; }
+
+    a { color: inherit; }
+
+    img, svg { display: block; }
+
+    .skip-link {
+      position: absolute;
+      left: 16px;
+      top: -80px;
+      z-index: 100;
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: var(--teal);
+      color: #04121a;
+      font-weight: 700;
+      text-decoration: none;
+      transition: top .2s ease;
+    }
+    .skip-link:focus { top: 16px; }
+
+    .container {
+      width: min(100% - 40px, var(--max));
+      margin-inline: auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(6, 11, 24, .72);
+      border-bottom: 1px solid rgba(255, 255, 255, .06);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      min-height: 72px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      font-weight: 750;
+      letter-spacing: -.02em;
+      font-size: 19px;
+      white-space: nowrap;
+    }
+
+    .brand-mark { width: 34px; height: 34px; }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      margin-left: auto;
+    }
+
+    .nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 550;
+      transition: color .2s ease;
+    }
+
+    .nav a:hover { color: var(--text); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 48px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font: inherit;
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease, background .2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      color: #04121a;
+      background: var(--gradient);
+      box-shadow: 0 12px 34px rgba(55, 230, 197, .22), 0 4px 14px rgba(139, 108, 255, .18);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 44px rgba(55, 230, 197, .3), 0 6px 20px rgba(139, 108, 255, .25);
+    }
+
+    .btn-ghost {
+      color: var(--text);
+      background: rgba(255, 255, 255, .04);
+      border-color: var(--border);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, .08);
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .btn-small {
+      min-height: 40px;
+      padding: 9px 18px;
+      font-size: 14px;
+    }
+
+    .btn .arrow { transition: transform .2s ease; }
+    .btn:hover .arrow { transform: translateX(3px); }
+
+    :focus-visible {
+      outline: 2px solid var(--teal);
+      outline-offset: 3px;
+      border-radius: 8px;
+    }
+
+    .hero {
+      padding: clamp(64px, 9vw, 118px) 0 clamp(56px, 8vw, 96px);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr);
+      gap: clamp(36px, 6vw, 76px);
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 24px;
+      padding: 7px 14px 7px 9px;
+      border: 1px solid rgba(55, 230, 197, .22);
+      border-radius: 999px;
+      background: rgba(55, 230, 197, .07);
+      color: #b9f4e8;
+      font-size: 13.5px;
+      font-weight: 650;
+      letter-spacing: .01em;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 0 4px rgba(55, 230, 197, .14);
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 4px rgba(55, 230, 197, .12); }
+      50% { box-shadow: 0 0 0 7px rgba(55, 230, 197, .04); }
+    }
+
+    h1 {
+      margin: 0 0 22px;
+      font-size: clamp(40px, 6.1vw, 68px);
+      line-height: 1.03;
+      letter-spacing: -.045em;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+
+    .grad-text {
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-lead {
+      max-width: 560px;
+      margin: 0 0 30px;
+      color: var(--muted);
+      font-size: clamp(17px, 2vw, 20px);
+      line-height: 1.58;
+    }
+
+    .hero-lead strong { color: var(--text); font-weight: 650; }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .hero-points {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+      color: var(--muted-soft);
+      font-size: 14px;
+    }
+
+    .hero-points li {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .check {
+      width: 17px;
+      height: 17px;
+      flex: none;
+      color: var(--teal);
+    }
+
+    .hero-visual {
+      position: relative;
+      padding: 18px 6px 22px;
+    }
+
+    .hero-glow {
+      position: absolute;
+      inset: 8% 4% 2%;
+      border-radius: 50%;
+      background: radial-gradient(closest-side, rgba(139, 108, 255, .32), rgba(55, 230, 197, .10) 55%, transparent 75%);
+      filter: blur(42px);
+      z-index: -1;
+    }
+
+    .chat-card {
+      position: relative;
+      border: 1px solid var(--border-strong);
+      border-radius: 26px;
+      background: linear-gradient(165deg, rgba(20, 30, 54, .96), rgba(9, 15, 31, .98));
+      box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, .07);
+      overflow: hidden;
+    }
+
+    .chat-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, .025);
+    }
+
+    .chat-avatar {
+      width: 42px;
+      height: 42px;
+      flex: none;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, .18);
+      background: #0b1428;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 24px rgba(55, 230, 197, .16);
+    }
+
+    .chat-avatar svg { width: 24px; height: 24px; }
+
+    .chat-name { display: flex; flex-direction: column; line-height: 1.3; }
+    .chat-name strong { font-size: 15.5px; letter-spacing: -.01em; }
+    .chat-name span { color: var(--teal); font-size: 12.5px; font-weight: 550; }
+
+    .chat-tier {
+      margin-left: auto;
+      padding: 4px 9px;
+      border-radius: 7px;
+      border: 1px solid rgba(139, 108, 255, .35);
+      background: rgba(139, 108, 255, .12);
+      color: #cabfff;
+      font-size: 10.5px;
+      font-weight: 750;
+      letter-spacing: .1em;
+    }
+
+    .chat-body {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 22px 20px 18px;
+    }
+
+    .bubble {
+      max-width: 87%;
+      padding: 13px 16px;
+      font-size: 14.5px;
+      line-height: 1.55;
+      border-radius: 16px;
+      animation: rise .6s cubic-bezier(.2, .7, .3, 1) both;
+    }
+
+    .bubble.user {
+      align-self: flex-end;
+      border-bottom-right-radius: 5px;
+      background: linear-gradient(135deg, #2f7cf6, #6a5cff);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(74, 106, 255, .25);
+    }
+
+    .bubble.bot {
+      align-self: flex-start;
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 5px;
+      background: rgba(255, 255, 255, .055);
+      color: #dbe4f7;
+      animation-delay: .18s;
+    }
+
+    .bubble.bot b { color: #fff; }
+
+    .chat-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding: 0 20px 20px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .035);
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 550;
+    }
+
+    .chip .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--teal); }
+
+    .chat-foot {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 20px 16px;
+      border-top: 1px solid var(--border);
+      color: var(--muted-soft);
+      font-size: 11.5px;
+    }
+
+    .bar {
+      flex: 1;
+      height: 5px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, .08);
+      overflow: hidden;
+    }
+
+    .bar i {
+      display: block;
+      height: 100%;
+      width: 96%;
+      border-radius: inherit;
+      background: var(--gradient);
+    }
+
+    .float-card {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 15px 11px 11px;
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      background: rgba(13, 21, 40, .94);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, .4);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      animation: float 7s ease-in-out infinite;
+    }
+
+    .float-card b { display: block; font-size: 14px; line-height: 1.2; letter-spacing: -.01em; }
+    .float-card small { display: block; color: var(--muted-soft); font-size: 10.5px; }
+
+    .float-ico {
+      width: 32px;
+      height: 32px;
+      flex: none;
+      display: grid;
+      place-items: center;
+      border-radius: 9px;
+      background: rgba(55, 230, 197, .12);
+      color: var(--teal);
+    }
+
+    .float-ico svg { width: 18px; height: 18px; }
+
+    .float-a { right: -22px; top: 34px; animation-delay: -1.6s; }
+    .float-b { left: -26px; bottom: 24px; animation-delay: -3.4s; }
+    .float-b .float-ico { background: rgba(139, 108, 255, .14); color: #b9a6ff; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-9px); }
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(12px) scale(.985); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .section {
+      padding: clamp(64px, 8vw, 104px) 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-head {
+      max-width: 720px;
+      margin: 0 auto clamp(36px, 5vw, 56px);
+      text-align: center;
+    }
+
+    .kicker {
+      display: block;
+      margin-bottom: 12px;
+      color: var(--teal);
+      font-size: 12.5px;
+      font-weight: 750;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: clamp(30px, 4.2vw, 46px);
+      line-height: 1.12;
+      letter-spacing: -.035em;
+      font-weight: 780;
+      text-wrap: balance;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 17.5px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      position: relative;
+      padding: 26px 24px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: linear-gradient(160deg, rgba(255, 255, 255, .055), rgba(255, 255, 255, .018));
+      transition: transform .25s ease, border-color .25s ease, background .25s ease;
+      overflow: hidden;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .18), transparent);
+      opacity: 0;
+      transition: opacity .25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+      background: linear-gradient(160deg, rgba(255, 255, 255, .075), rgba(255, 255, 255, .025));
+    }
+
+    .card:hover::after { opacity: 1; }
+
+    .icon-tile {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+      border: 1px solid rgba(55, 230, 197, .18);
+      border-radius: 13px;
+      background: rgba(55, 230, 197, .08);
+      color: var(--teal);
+    }
+
+    .icon-tile svg { width: 23px; height: 23px; }
+
+    .card:nth-child(2) .icon-tile,
+    .card:nth-child(5) .icon-tile {
+      border-color: rgba(110, 168, 255, .2);
+      background: rgba(110, 168, 255, .09);
+      color: #7db8ff;
+    }
+
+    .card:nth-child(3) .icon-tile,
+    .card:nth-child(6) .icon-tile {
+      border-color: rgba(139, 108, 255, .22);
+      background: rgba(139, 108, 255, .1);
+      color: #b9a6ff;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 18.5px;
+      letter-spacing: -.02em;
+      font-weight: 700;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .card p code {
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, .07);
+      color: #cfe9ff;
+      font-family: "SFMono-Regular", Consolas, monospace;
+      font-size: 13px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      counter-reset: step;
+      position: relative;
+    }
+
+    .step {
+      counter-increment: step;
+      padding: 30px 26px 26px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, .03);
+    }
+
+    .step-num {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      margin-bottom: 20px;
+      border-radius: 50%;
+      border: 1px solid rgba(55, 230, 197, .35);
+      background: radial-gradient(circle at 30% 20%, rgba(55, 230, 197, .28), rgba(55, 230, 197, .06));
+      color: #d7fff8;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .step-num::before { content: counter(step, decimal-leading-zero); }
+
+    .step h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      letter-spacing: -.02em;
+    }
+
+    .step p { margin: 0; color: var(--muted); font-size: 15px; }
+
+    .pricing {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      align-items: stretch;
+      max-width: 900px;
+      margin-inline: auto;
+    }
+
+    .plan {
+      display: flex;
+      flex-direction: column;
+      padding: clamp(28px, 4vw, 38px);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      background: linear-gradient(170deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .015));
+    }
+
+    .plan-featured {
+      position: relative;
+      border-color: rgba(55, 230, 197, .38);
+      background:
+        radial-gradient(500px 280px at 90% -10%, rgba(55, 230, 197, .14), transparent 65%),
+        linear-gradient(170deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .02));
+      box-shadow: 0 24px 70px rgba(0, 0, 0, .32), inset 0 1px 0 rgba(255, 255, 255, .08);
+    }
+
+    .plan-tag {
+      position: absolute;
+      top: -12px;
+      right: 24px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--gradient);
+      color: #04121a;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .plan-name {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 6px;
+      font-size: 15px;
+      font-weight: 650;
+      color: var(--muted);
+      letter-spacing: .02em;
+      text-transform: uppercase;
+    }
+
+    .plan-price {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .plan-price b {
+      font-size: clamp(38px, 5vw, 48px);
+      line-height: 1.1;
+      letter-spacing: -.04em;
+      font-weight: 800;
+    }
+
+    .plan-price span { color: var(--muted); font-size: 15px; }
+
+    .plan-note {
+      margin: 0 0 24px;
+      color: var(--muted-soft);
+      font-size: 14px;
+    }
+
+    .plan-list {
+      margin: 0 0 28px;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 11px;
+      font-size: 15px;
+      color: #c9d4e9;
+    }
+
+    .plan-list li { display: flex; gap: 10px; align-items: flex-start; }
+    .plan-list .check { margin-top: 3px; }
+    .plan-list .muted { color: var(--muted-soft); }
+
+    .plan .btn { width: 100%; margin-top: auto; }
+
+    .referral-band {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
+      gap: 32px;
+      align-items: center;
+      padding: clamp(32px, 5vw, 52px);
+      border: 1px solid rgba(139, 108, 255, .3);
+      border-radius: 28px;
+      background:
+        radial-gradient(600px 300px at 15% 0%, rgba(139, 108, 255, .18), transparent 60%),
+        radial-gradient(500px 340px at 100% 100%, rgba(55, 230, 197, .1), transparent 60%),
+        rgba(255, 255, 255, .03);
+      overflow: hidden;
+    }
+
+    .referral-band h2 { font-size: clamp(27px, 3.4vw, 38px); margin-bottom: 12px; }
+    .referral-band p { margin: 0 0 10px; color: var(--muted); max-width: 580px; }
+    .referral-band .fine { color: var(--muted-soft); font-size: 13px; }
+    .referral-band .btn { margin-top: 16px; }
+
+    .bonus-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .bonus {
+      padding: 20px 18px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: rgba(6, 11, 24, .45);
+      text-align: center;
+    }
+
+    .bonus b {
+      display: block;
+      font-size: clamp(22px, 3vw, 30px);
+      letter-spacing: -.03em;
+      line-height: 1.2;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .bonus span { color: var(--muted); font-size: 12.5px; }
+
+    .faq {
+      max-width: 820px;
+      margin-inline: auto;
+      display: grid;
+      gap: 10px;
+    }
+
+    details {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, .03);
+      transition: border-color .2s ease, background .2s ease;
+    }
+
+    details[open] {
+      border-color: var(--border-strong);
+      background: rgba(255, 255, 255, .045);
+    }
+
+    summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 18px 22px;
+      font-size: 16px;
+      font-weight: 650;
+      letter-spacing: -.015em;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    summary::after {
+      content: "";
+      flex: none;
+      width: 10px;
+      height: 10px;
+      border-right: 2px solid var(--muted);
+      border-bottom: 2px solid var(--muted);
+      transform: rotate(45deg) translateY(-2px);
+      transition: transform .25s ease;
+    }
+
+    details[open] summary::after { transform: rotate(225deg) translateY(-1px); }
+
+    details p {
+      margin: 0;
+      padding: 0 22px 20px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    details p a { color: #9fe9dd; text-decoration-color: rgba(159, 233, 221, .35); }
+    details p a:hover { text-decoration-color: currentColor; }
+
+    .final-cta {
+      position: relative;
+      margin: clamp(56px, 8vw, 92px) 0 0;
+      padding: clamp(44px, 7vw, 76px) clamp(24px, 5vw, 64px);
+      border: 1px solid rgba(55, 230, 197, .26);
+      border-radius: 30px;
+      text-align: center;
+      background:
+        radial-gradient(700px 400px at 50% -20%, rgba(55, 230, 197, .17), transparent 65%),
+        radial-gradient(600px 420px at 80% 120%, rgba(139, 108, 255, .16), transparent 65%),
+        rgba(255, 255, 255, .03);
+      overflow: hidden;
+    }
+
+    .final-cta h2 { max-width: 720px; margin-inline: auto; }
+    .final-cta p { max-width: 560px; margin: 0 auto 28px; color: var(--muted); }
+
+    .final-cta .hero-actions { justify-content: center; margin-bottom: 16px; }
+    .final-cta .fine { margin: 0; color: var(--muted-soft); font-size: 13px; }
+
+    .site-footer {
+      position: relative;
+      z-index: 1;
+      margin-top: clamp(56px, 8vw, 90px);
+      padding: 32px 0 42px;
+      border-top: 1px solid rgba(255, 255, 255, .07);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px 30px;
+      justify-content: space-between;
+      color: var(--muted-soft);
+      font-size: 13px;
+    }
+
+    .footer-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); font-weight: 700; }
+    .footer-brand .brand-mark { width: 26px; height: 26px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a { color: var(--muted); text-decoration: none; }
+    .footer-links a:hover { color: var(--text); }
+
+    .footer-legal {
+      flex-basis: 100%;
+      max-width: 780px;
+      margin: 0;
+      color: var(--muted-soft);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 940px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-visual { max-width: 540px; width: 100%; margin-inline: auto; }
+      .hero-lead { max-width: 640px; }
+      .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .steps { grid-template-columns: 1fr; }
+      .referral-band { grid-template-columns: 1fr; }
+      .nav { display: none; }
+    }
+
+    @media (max-width: 680px) {
+      body { font-size: 16px; }
+      .container { width: min(100% - 32px, var(--max)); }
+      .header-inner { min-height: 64px; gap: 12px; }
+      .header-inner .btn { margin-left: auto; }
+      .brand { font-size: 17px; }
+      .brand-mark { width: 30px; height: 30px; }
+      .hero { padding-top: 48px; }
+      .hero-actions .btn { flex: 1 1 100%; }
+      .cards { grid-template-columns: 1fr; }
+      .pricing { grid-template-columns: 1fr; }
+      .float-a { right: -4px; top: -12px; }
+      .float-b { left: -4px; bottom: -12px; }
+      .chat-body { padding: 18px 16px 14px; }
+      .bubble { max-width: 94%; }
+      .chat-chips { padding: 0 16px 16px; }
+      .chat-foot { padding: 12px 16px 14px; }
+      .bonus-grid { grid-template-columns: 1fr 1fr; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .001ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Искра — на главную">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="brandGradient" x1="6" y1="6" x2="58" y2="58">
+              <stop stop-color="#37e6c5"></stop>
+              <stop offset="1" stop-color="#8b6cff"></stop>
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="60" height="60" rx="18" fill="url(#brandGradient)" opacity=".16"></rect>
+          <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="17.25" fill="none" stroke="url(#brandGradient)" stroke-width="1.5"></rect>
+          <path d="M32 11l5 15.9L53 32l-16 5.1L32 53l-5-15.9L11 32l16-5.1L32 11Z" fill="url(#brandGradient)"></path>
+          <circle cx="32" cy="32" r="3.6" fill="#06101f"></circle>
+        </svg>
+        <span>Искра</span>
+      </a>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#features">Возможности</a>
+        <a href="#pricing">Тарифы</a>
+        <a href="#referral">Бонусы</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+
+      <a class="btn btn-primary btn-small" href="https://t.me/ddhduehevgxuw_bot?start=src_landing" data-bot-link>
+        Открыть бота
+        <svg class="arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span>AI-ассистент прямо в Telegram</div>
+
+          <h1>Искра — <span class="grad-text">AI-ассистент</span> на GigaChat</h1>
+
+          <p class="hero-lead">
+            Отвечает на вопросы, разбирает фотографии и помнит контекст диалога.
+            <strong>10 000 токенов в неделю бесплатно</strong> — без VPN, установок и привязки карты.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://t.me/ddhduehevgxuw_bot?start=src_landing" data-bot-link>
+              Попробовать бесплатно
+              <svg class="arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+            </a>
+            <a class="btn btn-ghost" href="#pricing">Тарифы и лимиты</a>
+          </div>
+
+          <ul class="hero-points">
+            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>Без VPN</li>
+            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>Фото и текст</li>
+            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>Оплата Stars</li>
+            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>Три модели</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-glow"></div>
+
+          <div class="chat-card" aria-hidden="true">
+            <div class="chat-head">
+              <div class="chat-avatar">
+                <svg viewBox="0 0 64 64">
+                  <defs>
+                    <linearGradient id="chatGradient" x1="8" y1="8" x2="56" y2="56">
+                      <stop stop-color="#37e6c5"></stop>
+                      <stop offset="1" stop-color="#8b6cff"></stop>
+                    </linearGradient>
+                  </defs>
+                  <path d="M32 8l5.9 18.1L56 32l-18.1 5.9L32 56l-5.9-18.1L8 32l18.1-5.9L32 8Z" fill="url(#chatGradient)"></path>
+                  <circle cx="32" cy="32" r="4" fill="#0b1428"></circle>
+                </svg>
+              </div>
+              <div class="chat-name">
+                <strong>Искра</strong>
+                <span>онлайн</span>
+              </div>
+              <span class="chat-tier">MAX</span>
+            </div>
+
+            <div class="chat-body">
+              <div class="bubble user">Разбери фото задачи и объясни решение по шагам</div>
+              <div class="bubble bot">
+                На фото квадратное уравнение. Начнём с дискриминанта, затем найдём корни —
+                <b>покажу каждый шаг</b> и проверю ответ подстановкой.
+              </div>
+            </div>
+
+            <div class="chat-chips">
+              <span class="chip"><span class="dot"></span>GigaChat 2 Pro</span>
+              <span class="chip">Vision</span>
+              <span class="chip">Контекст 30 сообщений</span>
+            </div>
+
+            <div class="chat-foot">
+              <span>Осталось 9 640</span>
+              <span class="bar"><i></i></span>
+              <span>10 000</span>
+            </div>
+          </div>
+
+          <div class="float-card float-a" aria-hidden="true">
+            <span class="float-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v8H4v-8M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7ZM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7Z"></path></svg>
+            </span>
+            <div><b>+5 000</b><small>за друга</small></div>
+          </div>
+
+          <div class="float-card float-b" aria-hidden="true">
+            <span class="float-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h8l-1 8 10-12h-8l1-8Z"></path></svg>
+            </span>
+            <div><b>10 000</b><small>токенов в неделю</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Возможности</span>
+          <h2>Больше, чем чат с нейросетью</h2>
+          <p>Текст, фото, память диалога и управление расходом токенов — в одном Telegram-боте.</p>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <div class="icon-tile">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3 9.2 9.2 0 0 1-3.8-.8L3 21l1.9-5.1a8 8 0 0 1-1.4-4.6A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5Z"></path><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"></path></svg>
+            </div>
+            <h3>Вопросы и объяснения</h3>
+            <p>Учёба, работа, код и тексты. GigaChat отвечает по-русски и держит нить разговора.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-tile">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"></rect><circle cx="8.8" cy="8.8" r="1.8"></circle><path d="m21 15.5-4.5-4.5L6 21"></path></svg>
+            </div>
+            <h3>Разбор фотографий</h3>
+            <p>Задачи, документы, чеки и скриншоты. Отправьте фото с вопросом — на Pro и Max работает Vision.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-tile">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L3 8l9 5 9-5-9-5Z"></path><path d="m3 12.5 9 5 9-5M3 17l9 5 9-5"></path></svg>
+            </div>
+            <h3>Три модели</h3>
+            <p>Lite для быстрых ответов, Pro для баланса, Max для сложных задач. Модель переключается командой.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-tile">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"></path><path d="M8 12h8M12 8v8"></path></svg>
+            </div>
+            <h3>Сжатие контекста</h3>
+            <p>Длинный диалог превращается в короткий конспект командой <code>/compact</code> — с подтверждением и списанием по факту.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-tile">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.6c0 4.5-3.1 8-7.5 9.4-4.4-1.4-7.5-4.9-7.5-9.4V6L12 3Z"></path><path d="m9 12 2 2 4-4.5"></path></svg>
+            </div>
+            <h3>Фильтр безопасности</h3>
+            <p>Перед отправкой запрос проверяет лёгкая модель. Опасные инструкции бот не передаёт основной модели.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-tile">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"></path></svg>
+            </div>
+            <h3>Оплата Stars</h3>
+            <p>Max-подписка — 25 Stars на 7 дней. Без карт и подписок: оплата проходит внутри Telegram.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Как это работает</span>
+          <h2>Три шага до первого ответа</h2>
+          <p>Регистрация не нужна: открыли бота — и можно спрашивать.</p>
+        </div>
+
+        <div class="steps">
+          <div class="step">
+            <div class="step-num" aria-hidden="true"></div>
+            <h3>Откройте бота</h3>
+            <p>Нажмите «Попробовать бесплатно» — Telegram откроет чат с «Искрой». Нажмите Start.</p>
+          </div>
+          <div class="step">
+            <div class="step-num" aria-hidden="true"></div>
+            <h3>Задайте вопрос</h3>
+            <p>Напишите текстом или пришлите фото. Для изображений выберите модель Pro или Max.</p>
+          </div>
+          <div class="step">
+            <div class="step-num" aria-hidden="true"></div>
+            <h3>Получите ответ</h3>
+            <p>Бот ответит и запомнит контекст. Остаток токенов всегда виден в /limits и /profile.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Тарифы</span>
+          <h2>Начните бесплатно</h2>
+          <p>Free доступен сразу. Max включает больше токенов и продлевается за Stars.</p>
+        </div>
+
+        <div class="pricing">
+          <article class="plan">
+            <div class="plan-name">Free</div>
+            <div class="plan-price"><b>0 ₽</b><span>навсегда</span></div>
+            <p class="plan-note">Для знакомства и повседневных вопросов.</p>
+            <ul class="plan-list">
+              <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>10 000 токенов в неделю</li>
+              <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>Все три модели</li>
+              <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>История до 30 сообщений</li>
+              <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>Фото на Pro и Max</li>
+              <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>Бонусы за друзей</li>
+            </ul>
+            <a class="btn btn-ghost" href="https://t.me/ddhduehevgxuw_bot?start=src_landing" data-bot-link>Начать бесплатно</a>
+          </article>
+
+          <article class="plan plan-featured">
+            <span class="plan-tag">Больше токенов</span>
+            <div class="plan-name">Max-подписка</div>
+            <div class="plan-price"><b>25 Stars</b><span>на 7 дней</span></div>
+            <p class="plan-note">Когда бесплатного лимита не хватает.</p>
+            <ul class="plan-list">
+              <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg><span><b>250 000 токенов</b> в неделю</span></li>
+              <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>Всё из Free</li>
+              <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>Активация сразу после оплаты</li>
+              <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>Продление на 7 дней</li>
+              <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>Оплата Telegram Stars</li>
+            </ul>
+            <a class="btn btn-primary" href="https://t.me/ddhduehevgxuw_bot?start=src_landing" data-bot-link>Купить Max за 25 Stars</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="referral">
+      <div class="container">
+        <div class="referral-band">
+          <div>
+            <span class="kicker">Приглашайте друзей</span>
+            <h2>Бонусные токены за каждого друга</h2>
+            <p>
+              Поделитесь личной ссылкой из <code>/invite</code>. Когда друг впервые получит ответ модели,
+              вы получите <b>+5 000</b> токенов, а он — <b>+2 500</b>.
+            </p>
+            <p class="fine">Бонусы не сгорают при недельном сбросе и тратятся раньше основного лимита. Бонус пригласившему — за первых 20 друзей.</p>
+            <a class="btn btn-ghost" href="https://t.me/ddhduehevgxuw_bot?start=src_landing" data-bot-link>
+              Получить ссылку в боте
+              <svg class="arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+            </a>
+          </div>
+
+          <div class="bonus-grid">
+            <div class="bonus"><b>+5 000</b><span>вам за друга</span></div>
+            <div class="bonus"><b>+2 500</b><span>другу на старте</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Вопросы</span>
+          <h2>Коротко о главном</h2>
+        </div>
+
+        <div class="faq">
+          <details>
+            <summary>Что такое «Искра»?</summary>
+            <p>Это Telegram-бот — AI-ассистент, который работает на технологиях GigaChat. Он отвечает на вопросы, помогает с текстами, кодом и учёбой, разбирает изображения и хранит контекст диалога. «Искра» — независимый проект, а не официальный клиент или представитель GigaChat.</p>
+          </details>
+
+          <details>
+            <summary>Нужен ли VPN или отдельное приложение?</summary>
+            <p>Нет. Бот работает прямо в Telegram: достаточно открыть чат и нажать Start. Никаких установок, регистраций и VPN.</p>
+          </details>
+
+          <details>
+            <summary>Что такое токены и как считается лимит?</summary>
+            <p>Токены — единица расхода модели. На Free доступно 10 000 токенов в неделю, на Max — 250 000. На Pro расход умножается на 1,2, на Max — на 1,5, поэтому сложные модели быстрее расходуют лимит. Точный остаток показывает <code>/limits</code>.</p>
+          </details>
+
+          <details>
+            <summary>Как оплатить Max-подписку?</summary>
+            <p>Внутри бота: откройте <code>/buy</code> или «⭐ Max-подписка» в профиле. Счёт выставляется в Telegram Stars, подписка активируется сразу после оплаты и действует 7 дней. Пополнить баланс Stars можно в настройках Telegram.</p>
+          </details>
+
+          <details>
+            <summary>Можно ли отправлять фотографии?</summary>
+            <p>Да, на моделях Pro и Max. Отправьте фото с подписью-вопросом или без неё — бот опишет изображение и предложит, что с ним сделать. На Lite изображения недоступны.</p>
+          </details>
+
+          <details>
+            <summary>Где хранится история диалога?</summary>
+            <p>Последние 30 сообщений хранятся в оперативной памяти сервиса и нужны только для контекста ответа. Команда <code>/clear</code> удаляет историю и конспект. После перезапуска сервиса история диалога сбрасывается; тариф, баланс и бонусы хранятся в базе.</p>
+          </details>
+
+          <details>
+            <summary>Как работает бонус за друзей?</summary>
+            <p>В <code>/invite</code> есть личная ссылка. Друг открывает её и запускает бота, а после его первого успешного ответа модели обоим начисляются бонусные токены. Пустые запуски и повторные переходы бонус не начисляют. Пригласившему бонус идёт за первых 20 друзей.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <section class="final-cta">
+        <h2>Первый вопрос — уже через минуту</h2>
+        <p>Откройте «Искру» в Telegram и получите 10 000 токенов на неделю. Без карты и VPN.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://t.me/ddhduehevgxuw_bot?start=src_landing" data-bot-link>
+            Открыть Искру в Telegram
+            <svg class="arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+          </a>
+        </div>
+        <p class="fine">Нажимая кнопку, вы открываете Telegram-бота. Оплата Max — только по желанию, внутри бота.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="footer-brand" href="#top">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="footerGradient" x1="6" y1="6" x2="58" y2="58">
+              <stop stop-color="#37e6c5"></stop>
+              <stop offset="1" stop-color="#8b6cff"></stop>
+            </linearGradient>
+          </defs>
+          <path d="M32 6l6.4 19.6L58 32l-19.6 6.4L32 58l-6.4-19.6L6 32l19.6-6.4L32 6Z" fill="url(#footerGradient)"></path>
+        </svg>
+        <span>Искра</span>
+      </a>
+
+      <nav class="footer-links" aria-label="Навигация в подвале">
+        <a href="#features">Возможности</a>
+        <a href="#pricing">Тарифы</a>
+        <a href="#faq">Вопросы</a>
+        <a href="https://github.com/bedcarto-wq/iskra-gigachat-bot">GitHub</a>
+        <a href="https://t.me/ddhduehevgxuw_bot?start=src_landing" data-bot-link>Telegram</a>
+      </nav>
+
+      <p class="footer-legal">
+        © <span id="year">2026</span> Искра. Бот использует GigaChat API. GigaChat — продукт Сбера;
+        «Искра» не является официальным продуктом Сбера и не аффилирована с ним.
+        Тарифы и лимиты могут меняться — актуальные условия указаны в боте.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const BOT_URL = "https://t.me/ddhduehevgxuw_bot";
+      const params = new URLSearchParams(window.location.search);
+
+      const clean = (value) => (value || "")
+        .toLowerCase()
+        .replace(/[^a-z0-9_-]+/g, "-")
+        .replace(/^-+|-+$/g, "");
+
+      const source = clean(params.get("utm_source")) || "landing";
+      const campaign = clean(params.get("utm_campaign"));
+      const tag = (source + (campaign ? "_" + campaign : ""))
+        .slice(0, 32)
+        .replace(/[-_]+$/g, "");
+
+      const href = `${BOT_URL}?start=src_${tag || "landing"}`;
+
+      document.querySelectorAll("[data-bot-link]").forEach((link) => {
+        link.href = href;
+      });
+
+      const year = document.getElementById("year");
+      if (year) year.textContent = String(new Date().getFullYear());
+    })();
+  </script>
+</body>
+</html>

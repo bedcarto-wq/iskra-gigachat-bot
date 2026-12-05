@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bedcarto-wq.github.io/iskra-gigachat-bot/sitemap.xml
