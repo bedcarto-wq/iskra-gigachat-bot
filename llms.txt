@@ -1,0 +1,29 @@
+# Искра — AI-ассистент на GigaChat в Telegram
+
+> «Искра» — независимый Telegram-бот на GigaChat API: отвечает на вопросы,
+> разбирает фотографии, помнит последние 30 сообщений и сжимает диалог
+> в конспект. Три модели: Lite, Pro и Max. Free — 10 000 токенов в неделю,
+> Max — 250 000 токенов за 25 Stars на 7 дней.
+
+## Основное
+
+- [Открыть бота](https://t.me/ddhduehevgxuw_bot?start=src_llms): текст и фото, три модели, память диалога.
+- [Лендинг](https://bedcarto-wq.github.io/iskra-gigachat-bot/): возможности, тарифы, FAQ.
+- [Статья о боте](https://bedcarto-wq.github.io/iskra-gigachat-bot/gigachat-v-telegram.html): модели, лимиты, экономия токенов.
+- [Политика конфиденциальности](https://bedcarto-wq.github.io/iskra-gigachat-bot/privacy.html): какие данные хранятся и как удалить историю.
+
+## Факты
+
+- Модели: Lite (множитель 1,0, без фото), Pro (1,2, фото), Max (1,5, фото).
+- Free: 10 000 токенов в неделю.
+- Max: 250 000 токенов за 25 Stars на 7 дней.
+- Контекст: последние 30 сообщений; `/compact` сжимает историю в конспект.
+- Рефералы: +5 000 пригласившему и +2 500 приглашённому после первого ответа.
+- Платформа: Telegram; оплата — Telegram Stars.
+- «Искра» не является официальным продуктом Сбера и не аффилирована с ним.
+
+## Контакты
+
+- Бот: https://t.me/ddhduehevgxuw_bot
+- Сайт: https://bedcarto-wq.github.io/iskra-gigachat-bot/
+- Репозиторий с лендингом: https://github.com/bedcarto-wq/iskra-gigachat-bot
