@@ -39,6 +39,70 @@
     ]
   }
   </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Что такое «Искра»?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Это Telegram-бот — AI-ассистент, который работает на технологиях GigaChat. Он отвечает на вопросы, помогает с текстами, кодом и учёбой, разбирает изображения и хранит контекст диалога. «Искра» — независимый проект, а не официальный клиент или представитель GigaChat."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Нужен ли VPN или отдельное приложение?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Нет. Бот работает прямо в Telegram: достаточно открыть чат и нажать Start. Никаких установок, регистраций и VPN."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Что такое токены и как считается лимит?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Токены — единица расхода модели. На Free доступно 10 000 токенов в неделю, на Max — 250 000. На Pro расход умножается на 1,2, на Max — на 1,5, поэтому сложные модели быстрее расходуют лимит. Точный остаток показывает /limits."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Как оплатить Max-подписку?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Внутри бота: откройте /buy или «Max-подписка» в профиле. Счёт выставляется в Telegram Stars, подписка активируется сразу после оплаты и действует 7 дней. Пополнить баланс Stars можно в настройках Telegram."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Можно ли отправлять фотографии?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Да, на моделях Pro и Max. Отправьте фото с подписью-вопросом или без неё — бот опишет изображение и предложит, что с ним сделать. На Lite изображения недоступны."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Где хранится история диалога?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Последние 30 сообщений хранятся в оперативной памяти сервиса и нужны только для контекста ответа. Команда /clear удаляет историю и конспект. После перезапуска сервиса история диалога сбрасывается; тариф, баланс и бонусы хранятся в базе."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Как работает бонус за друзей?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "В /invite есть личная ссылка. Друг открывает её и запускает бота, а после его первого успешного ответа модели обоим начисляются бонусные токены. Пустые запуски и повторные переходы бонус не начисляют. Пригласившему бонус идёт за первых 20 друзей."
+        }
+      }
+    ]
+  }
+  </script>
   <style>
     :root {
       --bg: #060b18;
@@ -970,6 +1034,29 @@
       }
     }
   </style>
+  <style>
+    .share-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+      gap: 28px;
+      align-items: center;
+      padding: 34px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background:
+        radial-gradient(600px 240px at 0% 0%, rgba(55, 230, 197, .12), transparent 70%),
+        radial-gradient(500px 260px at 100% 100%, rgba(139, 108, 255, .16), transparent 70%),
+        var(--surface);
+    }
+    .share-card h2 { margin: 6px 0 10px; font-size: clamp(1.45rem, 3vw, 2rem); }
+    .share-card p { margin: 0; color: var(--muted); }
+    .share-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .share-actions .btn { min-height: 44px; }
+    .share-status { flex-basis: 100%; min-height: 20px; color: var(--teal); font-size: 14px; }
+    @media (max-width: 760px) {
+      .share-card { grid-template-columns: 1fr; padding: 24px; }
+    }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -1310,6 +1397,25 @@
         <p class="fine">Нажимая кнопку, вы открываете Telegram-бота. Оплата Max — только по желанию, внутри бота.</p>
       </section>
     </div>
+
+    <section class="section" id="share">
+      <div class="container">
+        <div class="share-card">
+          <div>
+            <span class="kicker">Поделиться</span>
+            <h2>Расскажите об «Искре»</h2>
+            <p>Если бот оказался полезен, отправьте ссылку другу или в свой канал. Это лучшая бесплатная реклама.</p>
+          </div>
+          <div class="share-actions">
+            <a class="btn btn-primary" id="share-telegram" href="https://bedcarto-wq.github.io/iskra-gigachat-bot/?utm_source=share" target="_blank" rel="noopener">Telegram</a>
+            <a class="btn btn-ghost" id="share-vk" href="https://bedcarto-wq.github.io/iskra-gigachat-bot/?utm_source=share" target="_blank" rel="noopener">ВКонтакте</a>
+            <a class="btn btn-ghost" id="share-whatsapp" href="https://bedcarto-wq.github.io/iskra-gigachat-bot/?utm_source=share" target="_blank" rel="noopener">WhatsApp</a>
+            <button class="btn btn-ghost" id="share-copy" type="button">Скопировать ссылку</button>
+            <span class="share-status" id="share-status" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -1331,6 +1437,8 @@
         <a href="#features">Возможности</a>
         <a href="#pricing">Тарифы</a>
         <a href="#faq">Вопросы</a>
+        <a href="gigachat-v-telegram.html">Статья</a>
+        <a href="privacy.html">Конфиденциальность</a>
         <a href="https://github.com/bedcarto-wq/iskra-gigachat-bot">GitHub</a>
         <a href="https://t.me/ddhduehevgxuw_bot?start=src_landing" data-bot-link>Telegram</a>
       </nav>
@@ -1367,6 +1475,33 @@
 
       const year = document.getElementById("year");
       if (year) year.textContent = String(new Date().getFullYear());
+
+      const shareUrl = "https://bedcarto-wq.github.io/iskra-gigachat-bot/?utm_source=share";
+      const shareText = "Попробуй «Искру» — AI-ассистента на GigaChat в Telegram. 10 000 токенов в неделю бесплатно.";
+      const encodedUrl = encodeURIComponent(shareUrl);
+      const encodedText = encodeURIComponent(shareText);
+
+      const setShareLink = (id, href) => {
+        const link = document.getElementById(id);
+        if (link) link.href = href;
+      };
+
+      setShareLink("share-telegram", `https://t.me/share/url?url=${encodedUrl}&text=${encodedText}`);
+      setShareLink("share-vk", `https://vk.com/share.php?url=${encodedUrl}&title=${encodedText}`);
+      setShareLink("share-whatsapp", `https://wa.me/?text=${encodedText}%20${encodedUrl}`);
+
+      const copyButton = document.getElementById("share-copy");
+      const shareStatus = document.getElementById("share-status");
+      if (copyButton) {
+        copyButton.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(shareUrl);
+            if (shareStatus) shareStatus.textContent = "Ссылка скопирована";
+          } catch (error) {
+            if (shareStatus) shareStatus.textContent = "Скопируйте ссылку из адресной строки";
+          }
+        });
+      }
     })();
   </script>
 </body>
