@@ -1,98 +1,88 @@
-# Лендинг «Искры»
+# Искра — AI-ассистент на GigaChat в Telegram
 
-Статический сайт без сборки и внешних зависимостей: HTML-файлы можно
-открыть локально или раздать через GitHub Pages, Netlify, Cloudflare Pages
-или любой статический хостинг.
+[![Открыть бота](https://img.shields.io/badge/Telegram-Открыть%20Искру-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/ddhduehevgxuw_bot?start=src_github_public)
+[![Сайт](https://img.shields.io/badge/Сайт-iskra--gigachat--bot-6C5CE7?style=for-the-badge)](https://bedcarto-wq.github.io/iskra-gigachat-bot/)
+[![GigaChat](https://img.shields.io/badge/GigaChat-3%20модели-37E6C5?style=for-the-badge)](https://bedcarto-wq.github.io/iskra-gigachat-bot/gigachat-v-telegram.html)
 
-- Живая страница: **https://bedcarto-wq.github.io/iskra-gigachat-bot/**
-- Публичный репозиторий: **https://github.com/bedcarto-wq/iskra-gigachat-bot**
-- Бот: **https://t.me/ddhduehevgxuw_bot?start=src_landing**
+[![Искра — AI-ассистент на GigaChat](https://bedcarto-wq.github.io/iskra-gigachat-bot/og.png)](https://t.me/ddhduehevgxuw_bot?start=src_github_public)
 
-## Что внутри
+**Искра** — персональный AI-ассистент в Telegram на GigaChat. Отвечает на
+вопросы, помогает с текстом, кодом и учёбой, разбирает фотографии, помнит
+последние 30 сообщений и сжимает длинный диалог в конспект.
 
-- `index.html` — адаптивный лендинг под аватарку бота: бирюзово-фиолетовая палитра.
-- `gigachat-v-telegram.html` — SEO-статья о боте, моделях, тарифах и экономии токенов.
-- `privacy.html` — политика конфиденциальности: какие данные хранятся, кому передаются и как удалить историю.
-- `pages.css` — общий стиль для статьи и политики; лендинг остаётся самостоятельным файлом.
-- Кнопки ведут в бота с меткой `src_landing`.
-- Если открыть страницу с UTM-метками, они превращаются в deep-link:
-  `?utm_source=vc&utm_campaign=december` → `?start=src_vc_december`.
-  Допустимы латиница, цифры, `_` и `-`; метка обрезается до 32 символов.
-- Блок «Поделиться»: Telegram, ВКонтакте, WhatsApp и копирование ссылки.
-  Ссылка для друзей помечается `utm_source=share`, чтобы бот записал `src_share`.
-- SEO: `title`, `description`, canonical, Open Graph, Twitter Card, JSON-LD
-  (`SoftwareApplication`, `FAQPage`, `Article`, `BreadcrumbList`).
-- `og.png` — карточка 1200×630 для соцсетей и мессенджеров.
-- `robots.txt` и `sitemap.xml` — индексация и карта сайта.
-- `35ec4bc08df03cfefc3d4682fcc07eae.txt` — ключ IndexNow для Bing и Яндекс.
-- Нет внешних шрифтов, скриптов и трекеров: только локальный CSS и небольшой
-  встроенный скрипт для UTM и кнопки «Скопировать ссылку».
+- **Free** — 10 000 токенов в неделю бесплатно.
+- **Max** — 250 000 токенов за 25 Stars на 7 дней.
+- **Бонусы за друзей** — +5 000 пригласившему и +2 500 новому пользователю.
 
-## Почему отдельный репозиторий
+## Что умеет
 
-GitHub Pages на приватном `TGboy` недоступен на текущем тарифе: API отвечает
-HTTP 422 «Your current plan does not support GitHub Pages for this repository».
-Поэтому публикуется только папка `docs/` — в публичном репозитории
-`bedcarto-wq/iskra-gigachat-bot`. Исходный код бота остаётся приватным.
+- **Текст и фото.** Вопросы, объяснения, тексты, код и планы; на Pro и Max —
+  разбор изображений, скриншотов, таблиц и документов.
+- **Память диалога.** Последние 30 сообщений, можно ссылаться на предыдущие
+  реплики.
+- **Сжатие контекста.** `/compact` делает конспект и заменяет старую переписку,
+  чтобы продолжать длинный диалог.
+- **Три модели.** Lite для скорости и экономии, Pro для сложных задач,
+  Max для максимального качества.
+- **Лимиты и оплата.** `/limits` показывает остаток, `/buy` выставляет счёт
+  в Telegram Stars.
+- **Рефералы.** `/invite` даёт персональную ссылку и бонусные токены за друзей.
 
-GitHub Pages в публичном репозитории настроен так:
+## Модели
 
-- Source: ветка `main`, папка `/`;
-- Build type: legacy;
-- адрес: `https://bedcarto-wq.github.io/iskra-gigachat-bot/`.
+| Модель | Для чего | Множитель | Фото |
+|---|---|---|---|
+| Lite | Быстрые вопросы и короткие тексты | 1,0 | Нет |
+| Pro | Сложные задачи, тексты, код, изображения | 1,2 | Да |
+| Max | Максимальное качество и сложные рассуждения | 1,5 | Да |
 
-## Как обновить лендинг
+Множитель означает, что один и тот же запрос на Pro расходует в 1,2 раза
+больше токенов, чем на Lite, а на Max — в 1,5 раза.
 
-1. Правьте `docs/index.html`, `docs/gigachat-v-telegram.html`,
-   `docs/privacy.html` и `docs/pages.css` в основном проекте `TGbot`.
-2. Скопируйте содержимое `docs/` в клон публичного репозитория:
+## Команды
 
-   ```powershell
-   $dst = "C:\Users\<user>\AppData\Local\Temp\opencode\iskra-landing"
-   Copy-Item docs\* $dst -Force
-   cd $dst
-   git add -A
-   git commit -m "Update Iskra landing"
-   git push
-   ```
+| Команда | Что делает |
+|---|---|
+| `/start` | Запуск и краткая инструкция |
+| `/profile` | Тариф, баланс, подписка и кнопки |
+| `/limits` | Остаток токенов по моделям |
+| `/buy` | Max за Telegram Stars |
+| `/invite` | Реферальная ссылка и бонусы |
+| `/lite`, `/pro`, `/max` | Выбор модели |
+| `/compact` | Сжатие истории в конспект |
+| `/clear` | Очистка истории и конспекта |
+| `/notifications` | Настройка уведомлений |
+| `/help` | Справка |
 
-3. Через 1–2 минуты проверьте страницу и `robots.txt`:
+## Как начать
 
-   ```powershell
-   Invoke-WebRequest https://bedcarto-wq.github.io/iskra-gigachat-bot/ -UseBasicParsing
-   ```
+1. Откройте бота: **https://t.me/ddhduehevgxuw_bot?start=src_github_public**
+2. Нажмите **Start** и выберите модель: `/lite`, `/pro` или `/max`.
+3. Задайте вопрос текстом или отправьте фото на Pro/Max.
+4. Проверьте остаток через `/limits`.
 
-4. Если менялись URL или дата, обновите `docs/sitemap.xml` и повторно
-   отправьте адрес в IndexNow:
+## Ссылки
 
-   ```powershell
-   .venv\Scripts\python.exe C:\Users\<user>\AppData\Local\Temp\opencode\submit_indexnow.py
-   ```
+- 🤖 [Открыть «Искру» в Telegram](https://t.me/ddhduehevgxuw_bot?start=src_github_public)
+- 🌐 [Сайт проекта](https://bedcarto-wq.github.io/iskra-gigachat-bot/)
+- 📖 [Статья: GigaChat в Telegram — что умеет «Искра» и сколько стоит](https://bedcarto-wq.github.io/iskra-gigachat-bot/gigachat-v-telegram.html)
+- 🔒 [Политика конфиденциальности](https://bedcarto-wq.github.io/iskra-gigachat-bot/privacy.html)
+- 🗂 [TCatalog](https://t-catalog.com/bot/iskra-gigachat/)
+- 🗂 [TG Catalog](https://catalogtelegram.ru/tech/iskra-ai-assistent-na-gigachat-2490)
+- 📣 [awesome-telegram](https://github.com/kalanakt/awesome-telegram)
 
-## Проверка перед публикацией
+## Приватность
 
-- Открыть страницу на телефоне: кнопки не должны обрезаться.
-- Нажать каждую кнопку — Telegram должен открыть `@ddhduehevgxuw_bot`
-  и передать `start=src_landing`.
-- Проверить `?utm_source=test&utm_campaign=check`: в боте новый пользователь
-  должен получить источник `test_check`, а в админке — попасть в топ источников.
-- Проверить `https://bedcarto-wq.github.io/iskra-gigachat-bot/robots.txt`
-  и `.../sitemap.xml`.
-- Обновить ссылку в каталогах и подписях на фактический адрес страницы.
+Последние 30 сообщений хранятся в оперативной памяти сервиса и нужны только
+для контекста. `/clear` удаляет историю и конспект; после перезапуска сервиса
+история также сбрасывается. Тариф, баланс, бонусы и платежи хранятся в базе.
+Подробнее — в [политике конфиденциальности](https://bedcarto-wq.github.io/iskra-gigachat-bot/privacy.html).
 
-## Что менять при изменении тарифов
+## О проекте
 
-В `index.html` цены и лимиты встречаются в нескольких местах:
+«Искра» — независимый проект. Бот использует GigaChat API; GigaChat — продукт
+Сбера, «Искра» не является официальным продуктом Сбера и не аффилирована с ним.
 
-- `<meta name="description">`, Open Graph и JSON-LD;
-- hero-блок;
-- секция «Тарифы»;
-- FAQ про токены и оплату;
-- финальный CTA.
-
-В `gigachat-v-telegram.html` те же цифры повторяются в лиде, блоке «Коротко»,
-таблицах моделей и тарифов, FAQ и JSON-LD. В `privacy.html` проверьте разделы
-про платежи и хранение данных, если меняется состав базы.
-
-После правок обновите `PROMOTION.md`, `README.md` и описание в BotFather,
-чтобы обещания в рекламе совпадали с ботом.
+Исходный код бота находится в приватном репозитории. Здесь публикуются
+лендинг, статья и политика конфиденциальности. Инструкция по публикации
+сайта — в [PUBLISHING.md](PUBLISHING.md).
