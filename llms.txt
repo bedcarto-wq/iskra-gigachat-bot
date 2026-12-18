@@ -10,6 +10,7 @@
 - [Открыть бота](https://t.me/ddhduehevgxuw_bot?start=src_llms): текст и фото, три модели, память диалога.
 - [Лендинг](https://bedcarto-wq.github.io/iskra-gigachat-bot/): возможности, тарифы, FAQ.
 - [Статья о боте](https://bedcarto-wq.github.io/iskra-gigachat-bot/gigachat-v-telegram.html): модели, лимиты, экономия токенов.
+- [Гайд «Нейросеть в Telegram бесплатно»](https://bedcarto-wq.github.io/iskra-gigachat-bot/neyroset-v-telegram-besplatno.html): как начать без VPN и подписки, что такое токены.
 - [Политика конфиденциальности](https://bedcarto-wq.github.io/iskra-gigachat-bot/privacy.html): какие данные хранятся и как удалить историю.
 
 ## Факты
