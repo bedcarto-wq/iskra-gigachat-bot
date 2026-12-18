@@ -66,6 +66,7 @@
 - 🤖 [Открыть «Искру» в Telegram](https://t.me/ddhduehevgxuw_bot?start=src_github_public)
 - 🌐 [Сайт проекта](https://bedcarto-wq.github.io/iskra-gigachat-bot/)
 - 📖 [Статья: GigaChat в Telegram — что умеет «Искра» и сколько стоит](https://bedcarto-wq.github.io/iskra-gigachat-bot/gigachat-v-telegram.html)
+- 📖 [Гайд: нейросеть в Telegram бесплатно — как начать без VPN](https://bedcarto-wq.github.io/iskra-gigachat-bot/neyroset-v-telegram-besplatno.html)
 - 🔒 [Политика конфиденциальности](https://bedcarto-wq.github.io/iskra-gigachat-bot/privacy.html)
 - 🗂 [TCatalog](https://t-catalog.com/bot/iskra-gigachat/)
 - 🗂 [TG Catalog](https://catalogtelegram.ru/tech/iskra-ai-assistent-na-gigachat-2490)
